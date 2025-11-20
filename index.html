@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>The Symphony of You</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@400;600;800&display=swap');
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #0f1016;
+            color: white;
+            overflow-x: hidden;
+            /* Vibrant Mobile Background */
+            background: linear-gradient(135deg, #0f1016 0%, #1a1c2e 50%, #2d1b2e 100%);
+        }
+
+        .handwriting {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* Nebula Animation */
+        .nebula {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(76, 29, 149, 0.4) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(219, 39, 119, 0.3) 0%, transparent 40%);
+            filter: blur(30px);
+            z-index: 0;
+            animation: pulse-nebula 10s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulse-nebula {
+            0% { transform: scale(1); opacity: 0.8; }
+            100% { transform: scale(1.1); opacity: 1; }
+        }
+
+        /* Floating Animation for Instruments */
+        .float-anim {
+            animation: float 6s ease-in-out infinite;
+        }
+        .float-anim:nth-child(odd) { animation-delay: 1s; }
+        .float-anim:nth-child(even) { animation-delay: 3s; }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Glassmorphism Card - Mobile Optimized */
+        .instrument-card {
+            position: relative;
+            z-index: 10;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .instrument-card:active, .instrument-card.active {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 215, 0, 0.8);
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+            transform: scale(0.98); /* Tactile feel for touch */
+        }
+
+        .instrument-icon {
+            filter: drop-shadow(0 0 10px rgba(255,255,255,0.3));
+        }
+
+        /* Particle/Star Background */
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0;
+            animation: twinkle var(--duration) ease-in-out infinite;
+            z-index: 1;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+
+        /* Pulse Animation for CTA */
+        .pulse-ring {
+            animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(234, 179, 8, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 20px rgba(234, 179, 8, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(234, 179, 8, 0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col relative touch-manipulation">
+
+    <!-- Nebula Background -->
+    <div class="nebula pointer-events-none"></div>
+    
+    <!-- Background Stars -->
+    <div id="star-container" class="fixed inset-0 pointer-events-none z-0"></div>
+
+    <!-- Main Content -->
+    <main id="main-content" class="relative z-10 w-full max-w-md mx-auto px-6 py-8 flex-grow flex flex-col">
+        
+        <header class="text-center mb-8">
+            <h2 class="text-3xl font-bold mb-2 text-white drop-shadow-lg">Make Music</h2>
+            <p class="text-blue-200 text-sm uppercase tracking-widest">Tap the instruments</p>
+        </header>
+
+        <!-- Instrument Grid - Optimized for Mobile -->
+        <div class="grid grid-cols-2 gap-4 mb-8">
+            
+            <!-- Violin -->
+            <div class="instrument-card float-anim p-4 rounded-3xl cursor-pointer flex flex-col items-center justify-center h-40 active:scale-95" onclick="playInstrument('violin', this)">
+                <div class="w-14 h-14 rounded-full bg-pink-500/20 flex items-center justify-center mb-3">
+                    <i class="fa-solid fa-music text-3xl text-pink-400 instrument-icon"></i>
+                </div>
+                <span class="font-bold text-sm uppercase tracking-wider">Violin</span>
+            </div>
+
+            <!-- Flute -->
+            <div class="instrument-card float-anim p-4 rounded-3xl cursor-pointer flex flex-col items-center justify-center h-40 active:scale-95" onclick="playInstrument('flute', this)">
+                <div class="w-14 h-14 rounded-full bg-cyan-500/20 flex items-center justify-center mb-3">
+                    <i class="fa-solid fa-wind text-3xl text-cyan-400 instrument-icon"></i>
+                </div>
+                <span class="font-bold text-sm uppercase tracking-wider">Flute</span>
+            </div>
+
+            <!-- Guitar -->
+            <div class="instrument-card float-anim p-4 rounded-3xl cursor-pointer flex flex-col items-center justify-center h-40 active:scale-95" onclick="playInstrument('guitar', this)">
+                <div class="w-14 h-14 rounded-full bg-orange-500/20 flex items-center justify-center mb-3">
+                    <i class="fa-solid fa-guitar text-3xl text-orange-400 instrument-icon"></i>
+                </div>
+                <span class="font-bold text-sm uppercase tracking-wider">Guitar</span>
+            </div>
+
+            <!-- Drum -->
+            <div class="instrument-card float-anim p-4 rounded-3xl cursor-pointer flex flex-col items-center justify-center h-40 active:scale-95" onclick="playInstrument('drum', this)">
+                <div class="w-14 h-14 rounded-full bg-red-500/20 flex items-center justify-center mb-3">
+                    <i class="fa-solid fa-drum text-3xl text-red-500 instrument-icon"></i>
+                </div>
+                <span class="font-bold text-sm uppercase tracking-wider">Drum</span>
+            </div>
+
+            <!-- Harmonica (Full Width on odd count) -->
+            <div class="instrument-card float-anim p-4 rounded-3xl cursor-pointer flex flex-row items-center justify-center gap-6 col-span-2 h-28 active:scale-95" onclick="playInstrument('harmonica', this)">
+                <div class="w-14 h-14 rounded-full bg-purple-500/20 flex items-center justify-center">
+                    <i class="fa-solid fa-lines-leaning text-3xl text-purple-400 instrument-icon"></i>
+                </div>
+                <span class="font-bold text-sm uppercase tracking-wider">Harmonica</span>
+            </div>
+        </div>
+
+        <!-- Dynamic Message Area -->
+        <div id="message-area" class="min-h-[140px] flex items-center justify-center mb-8 relative">
+            
+            <div id="active-message" class="hidden p-6 text-center w-full">
+                <h3 id="msg-title" class="text-2xl text-yellow-400 font-bold mb-2 handwriting drop-shadow-md"></h3>
+                <p id="msg-body" class="text-base text-gray-100 leading-relaxed font-medium"></p>
+            </div>
+        </div>
+
+        <!-- Finale Button Removed -->
+    </main>
+
+    <!-- Finale Modal -->
+    <div id="finale-modal" class="fixed inset-0 z-50 flex items-center justify-center pointer-events-none opacity-0 transition-opacity duration-1000">
+        <div class="absolute inset-0 bg-black/90 backdrop-blur-xl"></div>
+        <div class="relative z-10 text-center p-6 w-full max-w-lg transform scale-90 transition-transform duration-1000" id="finale-content">
+            <h1 class="text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-b from-yellow-300 to-yellow-600 mb-8 drop-shadow-[0_0_30px_rgba(253,224,71,0.6)] handwriting leading-tight">
+                Happy<br>Birthday!
+            </h1>
+            <p class="text-xl text-gray-200 mb-10 font-light leading-relaxed px-4">
+                "You are the melody that makes life sweet."
+            </p>
+            <button onclick="closeFinale()" class="px-8 py-3 border border-white/30 text-white rounded-full hover:bg-white/10 active:bg-white/20 transition pointer-events-auto">
+                Close
+            </button>
+        </div>
+    </div>
+
+    <script>
+        /* --- 1. Visual Setup --- */
+        const starContainer = document.getElementById('star-container');
+        for(let i=0; i<70; i++) {
+            const star = document.createElement('div');
+            star.classList.add('star');
+            star.style.top = `${Math.random() * 100}%`;
+            star.style.left = `${Math.random() * 100}%`;
+            star.style.width = `${Math.random() * 3}px`;
+            star.style.height = star.style.width;
+            star.style.setProperty('--duration', `${2 + Math.random() * 4}s`);
+            starContainer.appendChild(star);
+        }
+
+        /* --- 2. Audio Engine (Mobile Optimized & Robust) --- */
+        let audioCtx;
+        let instrumentsPlayed = new Set();
+        let masterGain;
+        let activeOscillators = [];
+
+        function initAudio() {
+            try {
+                if (!audioCtx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    if (AudioContext) {
+                        audioCtx = new AudioContext();
+                        masterGain = audioCtx.createGain();
+                        masterGain.gain.value = 0.8; 
+                        masterGain.connect(audioCtx.destination);
+                    }
+                }
+                if (audioCtx && audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+            } catch (e) {
+                console.error("Audio init failed (continuing anyway):", e);
+            }
+        }
+
+        function stopAllSounds() {
+            activeOscillators.forEach(osc => {
+                try {
+                    osc.stop();
+                    osc.disconnect();
+                } catch (e) {
+                    // Ignore errors if already stopped
+                }
+            });
+            activeOscillators = [];
+        }
+
+        function createOscillator(type, freq, detune = 0) {
+            if (!audioCtx) return null;
+            const osc = audioCtx.createOscillator();
+            osc.type = type;
+            osc.frequency.value = freq;
+            osc.detune.value = detune;
+            return osc;
+        }
+
+        // Updated playTone to accept duration
+        function playTone(freq, type, duration, startTime, vol = 0.4, attack = 0.05, decay = 0.2) {
+            if (!audioCtx) return;
+            const osc = createOscillator(type, freq);
+            if (!osc) return;
+
+            // Track oscillator to allow stopping it later
+            activeOscillators.push(osc);
+            osc.onended = () => {
+                const idx = activeOscillators.indexOf(osc);
+                if (idx > -1) activeOscillators.splice(idx, 1);
+            };
+
+            const gainNode = audioCtx.createGain();
+            
+            osc.connect(gainNode);
+            gainNode.connect(masterGain);
+
+            const now = startTime || audioCtx.currentTime;
+            
+            gainNode.gain.setValueAtTime(0, now);
+            gainNode.gain.linearRampToValueAtTime(vol, now + attack);
+            gainNode.gain.exponentialRampToValueAtTime(0.001, now + attack + duration + decay);
+
+            osc.start(now);
+            osc.stop(now + attack + duration + decay + 1);
+        }
+
+        // Instrument Sounds (Updated to accept duration overrides)
+        const sounds = {
+            violin: (freq, time, dur = 1.2) => {
+                playTone(freq, 'sawtooth', dur, time, 0.3, 0.5, 0.5);
+                playTone(freq * 1.002, 'sawtooth', dur, time, 0.3, 0.6, 0.5);
+                playTone(freq / 2, 'sine', dur, time, 0.4, 0.5, 0.5); 
+            },
+            flute: (freq, time, dur = 0.8) => {
+                playTone(freq, 'sine', dur, time, 0.6, 0.1, 0.2); 
+                playTone(freq * 2, 'sine', dur, time, 0.15, 0.1, 0.2);
+            },
+            guitar: (freq, time, dur = 0.8) => {
+                playTone(freq, 'triangle', dur, time, 0.4, 0.02, 0.8);
+                playTone(freq, 'sawtooth', dur, time, 0.2, 0.02, 0.4);
+                playTone(freq / 2, 'triangle', dur, time, 0.3, 0.02, 1.0); 
+            },
+            drum: (freq, time) => {
+                if (!audioCtx) return;
+                const osc = audioCtx.createOscillator();
+
+                // Track oscillator
+                activeOscillators.push(osc);
+                osc.onended = () => {
+                    const idx = activeOscillators.indexOf(osc);
+                    if (idx > -1) activeOscillators.splice(idx, 1);
+                };
+
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(masterGain);
+                
+                const now = time || audioCtx.currentTime;
+                osc.frequency.setValueAtTime(220, now); 
+                osc.frequency.exponentialRampToValueAtTime(40, now + 0.2);
+                
+                gain.gain.setValueAtTime(1.2, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+                
+                osc.start(now);
+                osc.stop(now + 0.4);
+            },
+            harmonica: (freq, time, dur = 1.0) => {
+                playTone(freq, 'square', dur, time, 0.2, 0.2, 0.5);
+                playTone(freq + 3, 'square', dur, time, 0.2, 0.2, 0.5);
+            }
+        };
+
+        const messages = {
+            violin: {
+                title: "Elegant & Soulful",
+                text: "Like a violin, you have a grace that captivates everyone. Your vibe is classic, timeless, and deeply moving."
+            },
+            flute: {
+                title: "Bright & Joyful",
+                text: "Your laughter is like a flute's melody—light, airy, and capable of lifting the heaviest moods instantly."
+            },
+            guitar: {
+                title: "Warm & Comforting",
+                text: "Being around you feels like an acoustic guitar song by a campfire. Safe, warm, and feels like home."
+            },
+            drum: {
+                title: "The Heartbeat",
+                text: "You bring the energy. You are the rhythm that keeps things moving, full of excitement and life."
+            },
+            harmonica: {
+                title: "Sweet & Unique",
+                text: "You have this unique, nostalgic charm. Unexpected, sweet, and always a pleasant surprise."
+            }
+        };
+
+        function playInstrument(type, element) {
+            // Stop any currently playing sounds
+            stopAllSounds();
+
+            // Ensure audio is ready if user bypassed start screen somehow
+            if(!audioCtx) initAudio();
+            
+            // Visual Feedback
+            document.querySelectorAll('.instrument-card').forEach(c => c.classList.remove('active'));
+            element.classList.add('active');
+
+            // Show Message
+            const msgArea = document.getElementById('active-message');
+            const placeholder = document.getElementById('placeholder-text');
+            const title = document.getElementById('msg-title');
+            const body = document.getElementById('msg-body');
+
+            if (placeholder) placeholder.style.display = 'none';
+            if (msgArea) msgArea.classList.remove('hidden');
+            
+            if (msgArea) {
+                msgArea.style.opacity = 0;
+                msgArea.style.transform = 'translateY(10px)';
+                setTimeout(() => {
+                    if (messages[type]) {
+                        title.innerText = messages[type].title;
+                        body.innerText = messages[type].text;
+                    }
+                    msgArea.style.opacity = 1;
+                    msgArea.style.transform = 'translateY(0)';
+                }, 100);
+            }
+
+            // Guard clause for audio
+            if (!audioCtx) return;
+
+            const now = audioCtx.currentTime;
+            
+            // EXTENDED MELODIES (~10-15 seconds)
+            if (type === 'violin') {
+                // Emotional Ballad (A Minor / C Major)
+                const m = [
+                    {f: 659, d: 2, t: 0}, {f: 698, d: 2, t: 2}, {f: 783, d: 2, t: 4}, {f: 659, d: 2, t: 6}, // Bar 1-2
+                    {f: 880, d: 2, t: 8}, {f: 783, d: 1, t: 10}, {f: 698, d: 1, t: 11}, {f: 659, d: 4, t: 12}, // Bar 3-4
+                ];
+                m.forEach(n => sounds.violin(n.f, now + n.t, n.d));
+
+            } else if (type === 'flute') {
+                // Playful Arpeggios
+                const m = [
+                    {f: 1046, t: 0}, {f: 783, t: 0.5}, {f: 659, t: 1.0}, {f: 523, t: 1.5},
+                    {f: 659, t: 2.0}, {f: 783, t: 2.5}, {f: 880, t: 3.0}, {f: 987, t: 3.5},
+                    {f: 1046, t: 4}, {f: 783, t: 4.5}, {f: 659, t: 5.0}, {f: 523, t: 5.5},
+                    {f: 523, t: 6.0}, {f: 659, t: 7.0}, {f: 783, t: 8.0}, {f: 1046, t: 9.0}
+                ];
+                m.forEach(n => sounds.flute(n.f, now + n.t)); 
+
+            } else if (type === 'guitar') {
+                // Fingerpicking Pattern
+                const chords = [
+                    [261, 329, 392], // C
+                    [220, 261, 329], // Am
+                    [174, 261, 349], // F
+                    [196, 246, 392]  // G
+                ];
+                for(let i=0; i<4; i++) { 
+                    let baseT = i * 3; 
+                    let c = chords[i];
+                    sounds.guitar(c[0], now + baseT);
+                    sounds.guitar(c[1], now + baseT + 0.5);
+                    sounds.guitar(c[2], now + baseT + 1.0);
+                    sounds.guitar(c[1], now + baseT + 1.5);
+                    sounds.guitar(c[0], now + baseT + 2.0);
+                    sounds.guitar(c[2], now + baseT + 2.5);
+                }
+
+            } else if (type === 'drum') {
+                // 12 Seconds of Beat
+                for(let i=0; i<24; i++) { 
+                    const t = now + (i * 0.5);
+                    if(i % 2 === 0) {
+                        sounds.drum(0, t); 
+                    } else {
+                        sounds.drum(0, t); 
+                    }
+                }
+
+            } else if (type === 'harmonica') {
+                // Bluesy Walk
+                const m = [
+                    {f: 261, d: 1, t: 0}, {f: 329, d: 1, t: 0}, 
+                    {f: 293, d: 1, t: 1.5}, {f: 349, d: 1, t: 1.5}, 
+                    {f: 329, d: 2, t: 3}, {f: 392, d: 2, t: 3}, 
+                    {f: 261, d: 1, t: 6}, {f: 329, d: 1, t: 6}, 
+                    {f: 392, d: 2, t: 7.5}, {f: 523, d: 2, t: 7.5}, 
+                    {f: 440, d: 3, t: 10} 
+                ];
+                m.forEach(n => sounds.harmonica(n.f, now + n.t, n.d));
+            }
+
+            instrumentsPlayed.add(type);
+            if (instrumentsPlayed.size === 5) {
+                const btn = document.getElementById('finale-btn');
+                if(btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles mr-2"></i> Conduct The Finale';
+                    btn.classList.remove('bg-gray-800', 'text-gray-500', 'border-gray-700', 'cursor-not-allowed', 'shadow-inner');
+                    btn.classList.add('bg-gradient-to-r', 'from-yellow-500', 'to-orange-500', 'text-white', 'shadow-lg', 'shadow-orange-500/50', 'animate-pulse');
+                }
+            }
+        }
+
+        function playFinale() {
+            // Stop any currently playing sounds
+            stopAllSounds();
+
+            if(!audioCtx) initAudio();
+
+            const modal = document.getElementById('finale-modal');
+            const content = document.getElementById('finale-content');
+            if(modal) modal.classList.remove('pointer-events-none', 'opacity-0');
+            if(content) {
+                content.classList.remove('scale-90');
+                content.classList.add('scale-100');
+            }
+
+            createConfetti();
+
+            if(!audioCtx) return;
+
+            // Happy Birthday Melody
+            const melody = [
+                {f: 392, d: 0.5, t: 0}, {f: 392, d: 0.5, t: 0.5}, {f: 440, d: 1.0, t: 1.0},
+                {f: 392, d: 1.0, t: 2.0}, {f: 523, d: 1.0, t: 3.0}, {f: 493, d: 2.0, t: 4.0},
+                {f: 392, d: 0.5, t: 6.0}, {f: 392, d: 0.5, t: 6.5}, {f: 440, d: 1.0, t: 7.0},
+                {f: 392, d: 1.0, t: 8.0}, {f: 587, d: 1.0, t: 9.0}, {f: 523, d: 2.0, t: 10.0}
+            ];
+
+            const now = audioCtx.currentTime;
+
+            melody.forEach(note => {
+                sounds.flute(note.f, now + note.t);
+                sounds.violin(note.f, now + note.t);
+                if(note.t % 1 === 0) {
+                    sounds.drum(0, now + note.t);
+                    sounds.guitar(note.f / 2, now + note.t); 
+                }
+            });
+        }
+
+        function closeFinale() {
+            document.getElementById('finale-modal').classList.add('opacity-0', 'pointer-events-none');
+        }
+
+        function createConfetti() {
+            const colors = ['#FFD700', '#FF69B4', '#00FFFF', '#FF4500', '#ADFF2F'];
+            for (let i = 0; i < 100; i++) { 
+                const confetti = document.createElement('div');
+                confetti.style.cssText = `
+                    position: fixed;
+                    left: ${Math.random() * 100}vw;
+                    top: -5vh;
+                    width: ${Math.random() * 10 + 5}px;
+                    height: ${Math.random() * 5 + 5}px;
+                    background-color: ${colors[Math.floor(Math.random() * colors.length)]};
+                    z-index: 60;
+                    transform: rotate(${Math.random() * 360}deg);
+                `;
+                document.body.appendChild(confetti);
+
+                confetti.animate([
+                    { transform: `translateY(0) rotate(0)`, opacity: 1 },
+                    { transform: `translateY(110vh) rotate(${Math.random() * 720}deg)`, opacity: 0 }
+                ], {
+                    duration: (Math.random() * 3 + 2) * 1000,
+                    easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)'
+                }).onfinish = () => confetti.remove();
+            }
+        }
+    </script>
+</body>
+</html>
